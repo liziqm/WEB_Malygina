@@ -29,4 +29,4 @@
 
 Чтобы открыть сайт локально, откройте нужный `.html`-файл (`index.html`, `catalog.html` или `movie.html`) в браузере (или запустите папку проекта через локальный сервер / Live Server).
 
-[Отчёт об ИИ]([AI-report.md](https://github.com/liziqm/WEB_Malygina/blob/main/AI-REPORT/AI-report))
+[Отчёт об ИИ]https://github.com/liziqm/WEB_Malygina/blob/main/AI-REPORT/AI-report
