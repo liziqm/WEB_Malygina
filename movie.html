@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>КиноКульт — Сумерки</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Intel+One+Mono:wght@400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/movie.css" />
+
+  <style>
+    .kk-audio-heading {
+      font-size: 1.5rem;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+    }
+
+    .kk-player-shell {
+      position: relative;
+      max-width: 780px;
+      border-radius: 14px;
+      padding: 22px 24px;
+      background:
+        radial-gradient(circle at 24px 24px, rgba(255, 255, 255, 0.35) 0 3px, rgba(35, 35, 35, 0.85) 3px 6px, transparent 7px),
+        radial-gradient(circle at calc(100% - 24px) 24px, rgba(255, 255, 255, 0.35) 0 3px, rgba(35, 35, 35, 0.85) 3px 6px, transparent 7px),
+        radial-gradient(circle at 24px calc(100% - 24px), rgba(255, 255, 255, 0.35) 0 3px, rgba(35, 35, 35, 0.85) 3px 6px, transparent 7px),
+        radial-gradient(circle at calc(100% - 24px) calc(100% - 24px), rgba(255, 255, 255, 0.35) 0 3px, rgba(35, 35, 35, 0.85) 3px 6px, transparent 7px),
+        linear-gradient(145deg, #b8b3a8 0%, #9b9589 48%, #7f7a70 100%);
+      border: 5px solid #2b2c2e;
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.65),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45),
+        inset 0 -3px 8px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+
+    .kk-player-frame-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .kk-player-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .kk-player-cover-wrap {
+      flex: 0 0 156px;
+      height: 156px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #171a1c;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .kk-player-cover {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .kk-player-right {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .kk-player-meta {
+      background: #090d12;
+      border-radius: 8px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    .kk-player-title {
+      color: #ffffff;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      font-size: 1.05rem;
+      white-space: nowrap;
+    }
+
+    .kk-player-artist {
+      color: #aeb6be;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .kk-player-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .kk-ctrl-btn {
+      width: 38px;
+      height: 30px;
+      border: none;
+      border-radius: 5px;
+      background: #6f7378;
+      color: #f3f4f6;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .kk-ctrl-btn:hover {
+      background: #5b5f64;
+      transform: translateY(-1px);
+    }
+
+    .kk-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .kk-time {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #1f2124;
+      min-width: 38px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kk-time:last-child {
+      text-align: right;
+    }
+
+    .kk-progress-bar {
+      position: relative;
+      flex: 1 1 auto;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(31, 33, 36, 0.35);
+      cursor: pointer;
+    }
+
+    .kk-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: #1f2124;
+    }
+
+    .kk-progress-thumb {
+      position: absolute;
+      top: 50%;
+      left: 0%;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #181a1c;
+      transform: translate(-50%, -50%);
+    }
+
+    @media (max-width: 640px) {
+      .kk-player-inner {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .kk-player-cover-wrap {
+        width: 100%;
+        height: 180px;
+        flex: none;
+      }
+
+      .kk-player-meta {
+        flex-direction: column;
+        gap: 4px;
+      }
+    }
+  </style>
+</head>
+<body class="kk-page text-light">
+
+  <!-- хэдер -->
+  <header class="navbar navbar-expand-lg navbar-dark kk-chrome-bar sticky-top">
+    <div class="container">
+      <a class="navbar-brand kk-logo" href="index.html">КиноКульт</a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="Открыть меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <nav class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto gap-lg-4">
+          <li class="nav-item"><a class="nav-link kk-nav-link" href="index.html">Главная</a></li>
+          <li class="nav-item"><a class="nav-link kk-nav-link" href="catalog.html">Каталог</a></li>
+          <li class="nav-item"><a class="nav-link kk-nav-link active" href="movie.html">Журнал</a></li>
+          <li class="nav-item"><a class="nav-link kk-nav-link" href="#save-movie-section">Сохранённое</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- хироблок -->
+    <section class="pt-4 pb-5">
+      <div class="container">
+        <div class="d-flex justify-content-between text-uppercase kk-hero-top-label mb-2">
+          <span>Вайблист</span>
+          <span>Сумерки</span>
+        </div>
+
+        <div class="kk-hero-stage mx-auto position-relative overflow-hidden">
+          <img src="images/twilight-hero.jpg" alt="Сумерки — Twilight" class="w-100 h-100 object-fit-cover kk-hero-img" />
+          <div class="kk-hero-dim position-absolute top-0 start-0 w-100 h-100"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- персонажи -->
+    <section id="characters" class="py-5">
+      <div class="container">
+        <h2 class="kk-display-title text-uppercase mb-4">Персонажи</h2>
+
+        <div class="kk-char-stage position-relative py-4 py-md-5">
+          <div class="kk-char-white-band" aria-hidden="true"></div>
+
+          <div class="kk-char-viewport overflow-hidden position-relative">
+            <div class="row g-3 g-md-4 flex-nowrap justify-content-center align-items-center kk-char-track" id="characters-track">
+              <div class="col-4 col-sm-3 col-md-2 char-item">
+                <div class="kk-char-card position-relative overflow-hidden">
+                  <img src="images/twilight-char-aro.jpg" alt="Аро" class="w-100 h-100 object-fit-cover kk-char-img" />
+                  <div class="kk-char-overlay position-absolute top-0 start-0 w-100 h-100"></div>
+                  <span class="kk-char-name position-absolute start-50 translate-middle-x text-uppercase">Аро</span>
+                </div>
+              </div>
+
+              <div class="col-4 col-sm-3 col-md-2 char-item">
+                <div class="kk-char-card position-relative overflow-hidden">
+                  <img src="images/twilight-char-edward.jpg" alt="Эдвард" class="w-100 h-100 object-fit-cover kk-char-img" />
+                  <div class="kk-char-overlay position-absolute top-0 start-0 w-100 h-100"></div>
+                  <span class="kk-char-name position-absolute start-50 translate-middle-x text-uppercase">Эдвард</span>
+                </div>
+              </div>
+
+              <div class="col-4 col-sm-3 col-md-2 char-item">
+                <div class="kk-char-card position-relative overflow-hidden">
+                  <img src="images/twilight-char-bella.jpg" alt="Белла" class="w-100 h-100 object-fit-cover kk-char-img" />
+                  <div class="kk-char-overlay position-absolute top-0 start-0 w-100 h-100"></div>
+                  <span class="kk-char-name position-absolute start-50 translate-middle-x text-uppercase">Белла</span>
+                </div>
+              </div>
+
+              <div class="col-4 col-sm-3 col-md-2 char-item">
+                <div class="kk-char-card position-relative overflow-hidden">
+                  <img src="images/twilight-char-jacob.jpg" alt="Джейкоб" class="w-100 h-100 object-fit-cover kk-char-img" />
+                  <div class="kk-char-overlay position-absolute top-0 start-0 w-100 h-100"></div>
+                  <span class="kk-char-name position-absolute start-50 translate-middle-x text-uppercase">Джейкоб</span>
+                </div>
+              </div>
+
+              <div class="col-4 col-sm-3 col-md-2 char-item">
+                <div class="kk-char-card position-relative overflow-hidden">
+                  <img src="images/twilight-char-charlie.jpg" alt="Чарли" class="w-100 h-100 object-fit-cover kk-char-img" />
+                  <div class="kk-char-overlay position-absolute top-0 start-0 w-100 h-100"></div>
+                  <span class="kk-char-name position-absolute start-50 translate-middle-x text-uppercase">Чарли</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="kk-svg-arrow kk-svg-arrow-prev" id="char-prev" aria-label="Предыдущий персонаж">
+            <img src="images/str1.svg" alt="" />
+          </button>
+          <button type="button" class="kk-svg-arrow kk-svg-arrow-next" id="char-next" aria-label="Следующий персонаж">
+            <img src="images/str2.svg" alt="" />
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- статьи -->
+    <section id="articles" class="py-5">
+      <div class="container">
+        <h2 class="kk-display-title text-uppercase mb-4">Статьи</h2>
+        <div class="row g-3">
+          <div class="col-12">
+            <article class="kk-article-row p-3">
+              <div class="row g-3 align-items-center">
+                <div class="col-12 col-sm-4 col-md-3 col-lg-2">
+                  <div class="kk-article-thumb overflow-hidden">
+                    <img src="images/twilight-article-1.jpg" alt="Статья 1" class="w-100 h-100 object-fit-cover" />
+                  </div>
+                </div>
+                <div class="col-12 col-sm-8 col-md-9 col-lg-10">
+                  <h3 class="kk-article-title mb-1">От чего мы впадаем, когда смотрим «Сумерки»</h3>
+                  <p class="kk-article-excerpt mb-3">Разбор атмосферы Форкса, холодной палитры и ностальгического настроения фильма.</p>
+                  <a href="#" class="kk-article-btn">Подробнее</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12">
+            <article class="kk-article-row p-3">
+              <div class="row g-3 align-items-center">
+                <div class="col-12 col-sm-4 col-md-3 col-lg-2">
+                  <div class="kk-article-thumb overflow-hidden">
+                    <img src="images/twilight-article-2.jpg" alt="Статья 2" class="w-100 h-100 object-fit-cover" />
+                  </div>
+                </div>
+                <div class="col-12 col-sm-8 col-md-9 col-lg-10">
+                  <h3 class="kk-article-title mb-1">Эстетика туманного леса и экранных образов</h3>
+                  <p class="kk-article-excerpt mb-3">Как контраст приглушённого света, костюмов и музыки формирует узнаваемый вайб истории.</p>
+                  <a href="#" class="kk-article-btn">Подробнее</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- стили -->
+    <section id="styles" class="kk-styles-section position-relative pt-5 pb-3">
+      <div class="kk-styles-triangles-bg" aria-hidden="true"></div>
+
+      <div class="container position-relative">
+        <h2 class="kk-display-title text-uppercase mb-4">Стили</h2>
+
+        <div class="position-relative px-md-5 pt-2 pb-1">
+          <div class="row g-3 align-items-center justify-content-center" id="styles-track">
+            <div class="col-10 col-sm-5 col-md-3 style-item">
+              <div class="kk-style-card kk-dark-shadow overflow-hidden">
+                <img src="images/twilight-style-1.svg" alt="Образ 1" class="w-100 h-100 object-fit-cover kk-style-img" />
+              </div>
+            </div>
+
+            <div class="col-auto d-none d-md-flex justify-content-center">
+              <img src="images/kr.svg" alt="" class="kk-style-cross" />
+            </div>
+
+            <div class="col-10 col-sm-5 col-md-3 style-item">
+              <div class="kk-style-card kk-dark-shadow overflow-hidden">
+                <img src="images/twilight-style-2.svg" alt="Образ 2" class="w-100 h-100 object-fit-cover kk-style-img" />
+              </div>
+            </div>
+
+            <div class="col-auto d-none d-md-flex justify-content-center">
+              <img src="images/kr.svg" alt="" class="kk-style-cross" />
+            </div>
+
+            <div class="col-10 col-sm-5 col-md-3 style-item">
+              <div class="kk-style-card kk-dark-shadow overflow-hidden">
+                <img src="images/twilight-style-3.svg" alt="Образ 3" class="w-100 h-100 object-fit-cover kk-style-img" />
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="kk-svg-arrow kk-svg-arrow-prev" id="style-prev" aria-label="Предыдущий стиль">
+            <img src="images/str1.svg" alt="" />
+          </button>
+          <button type="button" class="kk-svg-arrow kk-svg-arrow-next" id="style-next" aria-label="Следующий стиль">
+            <img src="images/str2.svg" alt="" />
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- обои -->
+    <section id="wallpapers" class="pt-4 pb-5 position-relative">
+      <div class="container">
+        <h2 class="kk-display-title text-uppercase mb-4">Обои</h2>
+
+        <p class="kk-device-note mb-3">*на ноутбук</p>
+        <div class="row g-3 row-cols-1 row-cols-sm-2 row-cols-lg-4 mb-4">
+          <div class="col">
+            <div class="kk-wall-h kk-dark-shadow overflow-hidden">
+              <img src="images/twilight-wall-h1.svg" alt="Обои на ноутбук 1" class="w-100 h-100 object-fit-cover kk-wallpaper-thumb" />
+            </div>
+          </div>
+          <div class="col">
+            <div class="kk-wall-h kk-dark-shadow overflow-hidden">
+              <img src="images/twilight-wall-h2.svg" alt="Обои на ноутбук 2" class="w-100 h-100 object-fit-cover kk-wallpaper-thumb" />
+            </div>
+          </div>
+          <div class="col">
+            <div class="kk-wall-h kk-dark-shadow overflow-hidden">
+              <img src="images/twilight-wall-h3.svg" alt="Обои на ноутбук 3" class="w-100 h-100 object-fit-cover kk-wallpaper-thumb" />
+            </div>
+          </div>
+          <div class="col">
+            <div class="kk-wall-h kk-dark-shadow overflow-hidden">
+              <img src="images/twilight-wall-h4.svg" alt="Обои на ноутбук 4" class="w-100 h-100 object-fit-cover kk-wallpaper-thumb" />
+            </div>
+          </div>
+        </div>
+
+        <p class="kk-device-note mb-3">*на телефон</p>
+        <div class="row g-3 row-cols-2 row-cols-sm-3 row-cols-md-6">
+          <div class="col">
+            <div class="kk-wall-v kk-dark-shadow overflow-hidden">
+              <img src="images/twilight-wall-v1.svg" alt="Обои на телефон 1" class="w-100 h-100 object-fit-cover kk-wallpaper-thumb" />
+            </div>
+          </div>
+          <div class="col">
+            <div class="kk-wall-v kk-dark-shadow overflow-hidden">
+              <img src="images/twilight-wall-v2.svg" alt="Обои на телефон 2" class="w-100 h-100 object-fit-cover kk-wallpaper-thumb" />
+            </div>
+          </div>
+          <div class="col">
+            <div class="kk-wall-v kk-dark-shadow overflow-hidden">
+              <img src="images/twilight-wall-v3.svg" alt="Обои на телефон 3" class="w-100 h-100 object-fit-cover kk-wallpaper-thumb" />
+            </div>
+          </div>
+          <div class="col">
+            <div class="kk-wall-v kk-dark-shadow overflow-hidden">
+              <img src="images/twilight-wall-v4.svg" alt="Обои на телефон 4" class="w-100 h-100 object-fit-cover kk-wallpaper-thumb" />
+            </div>
+          </div>
+          <div class="col">
+            <div class="kk-wall-v kk-dark-shadow overflow-hidden">
+              <img src="images/twilight-wall-v5.svg" alt="Обои на телефон 5" class="w-100 h-100 object-fit-cover kk-wallpaper-thumb" />
+            </div>
+          </div>
+          <div class="col">
+            <div class="kk-wall-v kk-dark-shadow overflow-hidden">
+              <img src="images/twilight-wall-v6.svg" alt="Обои на телефон 6" class="w-100 h-100 object-fit-cover kk-wallpaper-thumb" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- плейлист -->
+    <section class="kk-audio-section py-5" id="playlist">
+      <div class="container">
+        <h2 class="kk-display-title text-uppercase mb-4">Плейлист</h2>
+
+        <div class="kk-player-frame mx-auto">
+          <img src="images/player.png" alt="Плеер" class="kk-player-bg-img" />
+
+          <div class="kk-player-overlay">
+            <div class="kk-player-cover-box">
+              <img src="images/bella.png" alt="Eyes On Fire — Blue Foundation" class="kk-player-cover-img" />
+            </div>
+
+            <div class="kk-player-content">
+              <div class="kk-player-track-bar">
+                <span class="kk-player-song">EYES ON FIRE</span>
+                <span class="kk-player-band">BLUE FOUNDATION</span>
+              </div>
+
+              <div class="kk-player-buttons">
+                <button type="button" class="kk-player-btn" id="kk-prev-btn" aria-label="Предыдущий трек">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                    <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" />
+                  </svg>
+                </button>
+
+                <button type="button" class="kk-player-btn" id="kk-play-btn" aria-label="Воспроизвести или поставить на паузу">
+                  <svg id="kk-play-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+
+                <button type="button" class="kk-player-btn" id="kk-next-btn" aria-label="Следующий трек">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                    <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="kk-player-timeline">
+                <span class="kk-player-time" id="kk-current-time">0:00</span>
+                <div class="kk-player-bar" id="kk-progress-bar">
+                  <div class="kk-player-bar-fill" id="kk-progress-fill"></div>
+                  <div class="kk-player-bar-thumb" id="kk-progress-thumb"></div>
+                </div>
+                <span class="kk-player-time" id="kk-remaining-time">-5:01</span>
+              </div>
+            </div>
+          </div>
+
+          <audio id="kk-audio" src="sounds/Eyes On Fire - Blue Foundation.mp3" preload="metadata"></audio>
+        </div>
+      </div>
+    </section>
+
+    <!-- похожее -->
+    <section id="similar" class="py-5">
+      <div class="container">
+        <h2 class="kk-display-title text-uppercase mb-4">Похожее</h2>
+
+        <div class="row g-4 justify-content-start">
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+            <article class="similar-card kk-dark-shadow position-relative overflow-hidden">
+              <img src="images/twin-peaks.jpg" alt="Твин Пикс" class="similar-img w-100 h-100 object-fit-cover" />
+              <div class="similar-overlay position-absolute top-0 start-0 w-100 h-100"></div>
+
+              <div class="similar-content position-relative p-3 d-flex flex-column justify-content-end h-100">
+                <div class="d-flex justify-content-between align-items-end gap-2 mb-3">
+                  <h3 class="kk-similar-title mb-0">Твин Пикс</h3>
+                  <span class="kk-similar-meta text-end">триллер, драма,<br />1990</span>
+                </div>
+                <a href="#" class="kk-similar-more-btn text-center text-decoration-none">Подробнее</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+            <article class="similar-card kk-dark-shadow position-relative overflow-hidden">
+              <img src="images/vampire-diaries.jpg" alt="Дневники вампира" class="similar-img w-100 h-100 object-fit-cover" />
+              <div class="similar-overlay position-absolute top-0 start-0 w-100 h-100"></div>
+
+              <div class="similar-content position-relative p-3 d-flex flex-column justify-content-end h-100">
+                <div class="d-flex justify-content-between align-items-end gap-2 mb-3">
+                  <h3 class="kk-similar-title mb-0">Дневники<br />вампира</h3>
+                  <span class="kk-similar-meta text-end">драма, фэнтези,<br />2009</span>
+                </div>
+                <a href="#" class="kk-similar-more-btn text-center text-decoration-none">Подробнее</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div id="save-movie-section" class="mt-5">
+          <button type="button" id="save-page-btn" class="save-btn w-100" data-saved="false">Сохранить</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- футер -->
+  <footer class="kk-chrome-bar kk-footer py-5 mt-4">
+    <div class="container">
+      <div class="row g-4 align-items-start">
+        <div class="col-12 col-md-4">
+          <div class="kk-logo mb-3">КиноКульт</div>
+          <p class="kk-footer-muted mb-3">&lt;Юридическая информация&gt;</p>
+          <p class="kk-footer-muted mb-0">Все права защищены</p>
+          <a href="#" class="kk-footer-muted text-decoration-none d-inline-block">Политика конфиденциальности</a>
+        </div>
+
+        <div class="col-12 col-md-4 text-md-center">
+          <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+            <li><a href="index.html" class="kk-footer-nav-link text-decoration-none">Главная</a></li>
+            <li><a href="catalog.html" class="kk-footer-nav-link text-decoration-none">Каталог</a></li>
+            <li><a href="movie.html" class="kk-footer-nav-link text-decoration-none">Журнал</a></li>
+            <li><a href="#save-movie-section" class="kk-footer-nav-link text-decoration-none">Сохраненное</a></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-md-4 text-md-end">
+          <a href="tel:+70000000000" class="kk-footer-phone text-decoration-none d-block mb-1">+ 7 (000) 000-00-00</a>
+          <p class="kk-footer-muted mb-2">Мэнеджер Анастасия</p>
+          <a href="mailto:kinocult@mail.ru" class="kk-footer-email text-decoration-none">kinocult@mail.ru</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- модальное окно сохранено -->
+  <div id="saved-modal-backdrop" class="saved-backdrop d-none position-fixed top-0 start-0 w-100 h-100 justify-content-center align-items-center"
+    style="z-index: 1080; background: rgba(0, 0, 0, 0.65);">
+    <div id="saved-modal-box" class="bg-black text-white position-relative d-flex flex-column justify-content-center align-items-center p-4 text-center"
+      style="width: 240px; height: 240px; border: 1px solid rgba(255, 255, 255, 0.22);"
+      role="dialog" aria-modal="true" aria-labelledby="saved-modal-text">
+      <button type="button" id="saved-modal-close" aria-label="Закрыть окно"
+        class="btn btn-link text-white text-decoration-none position-absolute top-0 end-0 m-2 p-1 lh-1 fs-4">
+        &times;
+      </button>
+      <p id="saved-modal-text" class="mb-3 fw-normal">Сохранено в избранное</p>
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- модальное окно обоев -->
+  <div id="wallpaper-modal-backdrop" class="wp-backdrop d-none position-fixed top-0 start-0 w-100 h-100 justify-content-center align-items-center p-3"
+    style="z-index: 1090; background: rgba(0, 0, 0, 0.78);">
+    <div id="wallpaper-modal-box" class="bg-black text-white position-relative d-flex flex-column align-items-center p-4"
+      style="max-width: 680px; width: 100%; border: 1px solid rgba(255, 255, 255, 0.2);"
+      role="dialog" aria-modal="true" aria-labelledby="wallpaper-download-action">
+      <button type="button" id="wallpaper-modal-close" aria-label="Закрыть окно обоев"
+        class="btn btn-link text-white text-decoration-none position-absolute top-0 end-0 m-2 p-1 lh-1 fs-4">
+        &times;
+      </button>
+
+      <div class="wp-preview-wrap d-flex justify-content-center align-items-center w-100 my-3 overflow-hidden">
+        <img id="wallpaper-modal-img" src="images/twilight-wall-h1.svg" alt="" class="img-fluid" style="max-height: 62vh; object-fit: contain;" />
+      </div>
+
+      <button type="button" id="wallpaper-download-action" class="wp-download-btn" data-downloaded="false">
+        скачать
+      </button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const audio = document.getElementById("kk-audio");
+      const playBtn = document.getElementById("kk-play-btn");
+      const playIcon = document.getElementById("kk-play-icon");
+      const prevBtn = document.getElementById("kk-prev-btn");
+      const nextBtn = document.getElementById("kk-next-btn");
+      const currentTimeEl = document.getElementById("kk-current-time");
+      const remainingTimeEl = document.getElementById("kk-remaining-time");
+      const progressBar = document.getElementById("kk-progress-bar");
+      const progressFill = document.getElementById("kk-progress-fill");
+      const progressThumb = document.getElementById("kk-progress-thumb");
+
+      if (!audio || !playBtn) return;
+
+      function formatTime(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return "0:00";
+        const total = Math.floor(sec);
+        const mins = Math.floor(total / 60);
+        const secs = total % 60;
+        return `${mins}:${String(secs).padStart(2, "0")}`;
+      }
+
+      function updatePlayIcon() {
+        if (!playIcon) return;
+        if (audio.paused) {
+          playIcon.innerHTML = `<path d="M8 5v14l11-7z" />`;
+        } else {
+          playIcon.innerHTML = `<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />`;
+        }
+      }
+
+      playBtn.addEventListener("click", async () => {
+        try {
+          if (audio.paused) {
+            await audio.play();
+          } else {
+            audio.pause();
+          }
+          updatePlayIcon();
+        } catch (err) {
+          console.warn("Не удалось воспроизвести аудиофайл:", err);
+        }
+      });
+
+      prevBtn?.addEventListener("click", () => {
+        audio.currentTime = Math.max(0, audio.currentTime - 10);
+      });
+
+      nextBtn?.addEventListener("click", () => {
+        if (Number.isFinite(audio.duration)) {
+          audio.currentTime = Math.min(audio.duration, audio.currentTime + 10);
+        }
+      });
+
+      audio.addEventListener("loadedmetadata", () => {
+        if (Number.isFinite(audio.duration)) {
+          remainingTimeEl.textContent = `-${formatTime(audio.duration)}`;
+        }
+      });
+
+      audio.addEventListener("timeupdate", () => {
+        const cur = audio.currentTime || 0;
+        currentTimeEl.textContent = formatTime(cur);
+
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          const left = Math.max(0, audio.duration - cur);
+          remainingTimeEl.textContent = `-${formatTime(left)}`;
+          const percent = (cur / audio.duration) * 100;
+          progressFill.style.width = `${percent}%`;
+          progressThumb.style.left = `${percent}%`;
+        }
+      });
+
+      progressBar?.addEventListener("click", (e) => {
+        if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+        const rect = progressBar.getBoundingClientRect();
+        const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+        audio.currentTime = ratio * audio.duration;
+      });
+
+      audio.addEventListener("ended", () => {
+        updatePlayIcon();
+        progressFill.style.width = "0%";
+        progressThumb.style.left = "0%";
+        currentTimeEl.textContent = "0:00";
+      });
+    });
+  </script>
+  <script src="scripts/movie.js"></script>
+</body>
+</html>

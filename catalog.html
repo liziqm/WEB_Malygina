@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>КиноКульт — Каталог</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/catalog.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">КиноКульт</a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html" aria-current="page">Каталог</a>
+        <a href="journal.html">Журнал</a>
+        <a href="saved.html">Сохраненные</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="catalog-section">
+      <div class="container">
+        <h1 class="catalog-title">КАТАЛОГ</h1>
+
+        <form class="catalog-toolbar" role="search">
+          <div class="search-box">
+            <label class="visually-hidden" for="search-input">Поиск</label>
+            <input id="search-input" class="search-field" type="search" placeholder="Поиск" />
+            <button class="search-box__btn" type="button" disabled aria-label="Найти">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="16.5" y1="16.5" x2="21" y2="21" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+
+          <button class="filter-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="filter-modal">
+            <span>Фильтр</span>
+            <span class="filter-btn__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <line x1="4" y1="7" x2="20" y2="7" />
+                <circle cx="9" cy="7" r="2" fill="#060a14" />
+                <line x1="4" y1="17" x2="20" y2="17" />
+                <circle cx="15" cy="17" r="2" fill="#060a14" />
+              </svg>
+            </span>
+          </button>
+        </form>
+
+        <div class="catalog-grid">
+          <!-- Ряд 1 -->
+          <article class="movie-card" data-mood="меланхоличное,романтичное,мрачное" data-genre="фэнтези,мелодрама,драма" data-decade="2000е">
+            <img src="images/twilight.jpg" alt="Кадр из фильма Сумерки" class="movie-card__img" />
+            <div class="movie-card__overlay" aria-hidden="true"></div>
+            <button class="bookmark-btn" type="button" aria-label="Добавить в сохраненные" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" />
+              </svg>
+            </button>
+            <div class="movie-card__content">
+              <div class="movie-card__top">
+                <h2 class="movie-card__title">Сумерки</h2>
+                <p class="movie-card__meta">фэнтези,<br />2008</p>
+              </div>
+              <a class="movie-card__more" href="movie.html">Подробнее</a>
+            </div>
+          </article>
+
+          <article class="movie-card" data-mood="меланхоличное,задумчивое,напряженное" data-genre="драма" data-decade="2010е">
+            <img src="images/euphoria.jpg" alt="Кадр из сериала Эйфория" class="movie-card__img" />
+            <div class="movie-card__overlay" aria-hidden="true"></div>
+            <button class="bookmark-btn" type="button" aria-label="Добавить в сохраненные" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" />
+              </svg>
+            </button>
+            <div class="movie-card__content">
+              <div class="movie-card__top">
+                <h2 class="movie-card__title">Эйфория</h2>
+                <p class="movie-card__meta">драма,<br />2019</p>
+              </div>
+              <a class="movie-card__more" href="movie.html">Подробнее</a>
+            </div>
+          </article>
+
+          <article class="movie-card" data-mood="мрачное,напряженное,ностальгическое" data-genre="фантастика,триллер,ужасы" data-decade="2010е">
+            <img src="images/stranger-things.jpg" alt="Кадр из сериала Очень странные дела" class="movie-card__img" />
+            <div class="movie-card__overlay" aria-hidden="true"></div>
+            <button class="bookmark-btn" type="button" aria-label="Добавить в сохраненные" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" />
+              </svg>
+            </button>
+            <div class="movie-card__content">
+              <div class="movie-card__top">
+                <h2 class="movie-card__title">Очень странные дела</h2>
+                <p class="movie-card__meta">фантастика,<br />2016</p>
+              </div>
+              <a class="movie-card__more" href="movie.html">Подробнее</a>
+            </div>
+          </article>
+
+          <article class="movie-card" data-mood="романтичное,вдохновляющее" data-genre="драма,мелодрама" data-decade="2000е">
+            <img src="images/gossip-girl.jpg" alt="Кадр из сериала Сплетница" class="movie-card__img" />
+            <div class="movie-card__overlay" aria-hidden="true"></div>
+            <button class="bookmark-btn" type="button" aria-label="Добавить в сохраненные" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" />
+              </svg>
+            </button>
+            <div class="movie-card__content">
+              <div class="movie-card__top">
+                <h2 class="movie-card__title">Сплетница</h2>
+                <p class="movie-card__meta">драма,<br />2007</p>
+              </div>
+              <a class="movie-card__more" href="movie.html">Подробнее</a>
+            </div>
+          </article>
+
+          <!-- Ряд 2 -->
+          <article class="movie-card" data-mood="меланхоличное,задумчивое,мрачное" data-genre="фантастика,триллер,детектив" data-decade="2010е">
+            <img src="images/blade-runner-2049.jpg" alt="Кадр из фильма Бегущий по лезвию 2049" class="movie-card__img" />
+            <div class="movie-card__overlay" aria-hidden="true"></div>
+            <button class="bookmark-btn" type="button" aria-label="Добавить в сохраненные" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" />
+              </svg>
+            </button>
+            <div class="movie-card__content">
+              <div class="movie-card__top">
+                <h2 class="movie-card__title">Бегущий по лезвию 2049</h2>
+                <p class="movie-card__meta">фантастика,<br />2017</p>
+              </div>
+              <a class="movie-card__more" href="movie.html">Подробнее</a>
+            </div>
+          </article>
+
+          <article class="movie-card" data-mood="задумчивое,мрачное,ностальгическое" data-genre="детектив,триллер,драма" data-decade="1990е">
+            <img src="images/twin-peaks.jpg" alt="Кадр из сериала Твин Пикс" class="movie-card__img" />
+            <div class="movie-card__overlay" aria-hidden="true"></div>
+            <button class="bookmark-btn" type="button" aria-label="Добавить в сохраненные" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" />
+              </svg>
+            </button>
+            <div class="movie-card__content">
+              <div class="movie-card__top">
+                <h2 class="movie-card__title">Твин Пикс</h2>
+                <p class="movie-card__meta">детектив,<br />1990</p>
+              </div>
+              <a class="movie-card__more" href="movie.html">Подробнее</a>
+            </div>
+          </article>
+
+          <article class="movie-card" data-mood="уютное,ностальгическое,вдохновляющее" data-genre="комедия" data-decade="2000е">
+            <img src="images/mean-girls.jpg" alt="Кадр из фильма Дрянные девчонки" class="movie-card__img" />
+            <div class="movie-card__overlay" aria-hidden="true"></div>
+            <button class="bookmark-btn" type="button" aria-label="Добавить в сохраненные" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" />
+              </svg>
+            </button>
+            <div class="movie-card__content">
+              <div class="movie-card__top">
+                <h2 class="movie-card__title">Дрянные девчонки</h2>
+                <p class="movie-card__meta">комедия,<br />2004</p>
+              </div>
+              <a class="movie-card__more" href="movie.html">Подробнее</a>
+            </div>
+          </article>
+
+          <article class="movie-card" data-mood="уютное,вдохновляющее" data-genre="комедия,драма" data-decade="2000е">
+            <img src="images/the-devil-wears-prada.jpg" alt="Кадр из фильма Дьявол носит Prada" class="movie-card__img" />
+            <div class="movie-card__overlay" aria-hidden="true"></div>
+            <button class="bookmark-btn" type="button" aria-label="Добавить в сохраненные" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" />
+              </svg>
+            </button>
+            <div class="movie-card__content">
+              <div class="movie-card__top">
+                <h2 class="movie-card__title">Дьявол носит Prada</h2>
+                <p class="movie-card__meta">комедия,<br />2006</p>
+              </div>
+              <a class="movie-card__more" href="movie.html">Подробнее</a>
+            </div>
+          </article>
+
+          <!-- Ряд 3 (скрыт до нажатия кнопки "Показать ещё") -->
+          <article class="movie-card is-extra-row" hidden data-mood="романтичное,вдохновляющее" data-genre="мелодрама,драма" data-decade="2000е">
+            <img src="images/step-up.jpg" alt="Кадр из фильма Шаг вперед" class="movie-card__img" />
+            <div class="movie-card__overlay" aria-hidden="true"></div>
+            <button class="bookmark-btn" type="button" aria-label="Добавить в сохраненные" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" />
+              </svg>
+            </button>
+            <div class="movie-card__content">
+              <div class="movie-card__top">
+                <h2 class="movie-card__title">Шаг вперед</h2>
+                <p class="movie-card__meta">мелодрама,<br />2006</p>
+              </div>
+              <a class="movie-card__more" href="movie.html">Подробнее</a>
+            </div>
+          </article>
+
+          <article class="movie-card is-extra-row" hidden data-mood="напряженное,мрачное" data-genre="триллер,драма,криминал" data-decade="2020е">
+            <img src="images/squid-game.jpg" alt="Кадр из сериала Игра в кальмара" class="movie-card__img" />
+            <div class="movie-card__overlay" aria-hidden="true"></div>
+            <button class="bookmark-btn" type="button" aria-label="Добавить в сохраненные" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" />
+              </svg>
+            </button>
+            <div class="movie-card__content">
+              <div class="movie-card__top">
+                <h2 class="movie-card__title">Игра в кальмара</h2>
+                <p class="movie-card__meta">триллер,<br />2021</p>
+              </div>
+              <a class="movie-card__more" href="movie.html">Подробнее</a>
+            </div>
+          </article>
+
+          <article class="movie-card is-extra-row" hidden data-mood="задумчивое,напряженное" data-genre="фантастика,приключения,драма" data-decade="2020е">
+            <img src="images/dune.jpg" alt="Кадр из фильма Дюна" class="movie-card__img" />
+            <div class="movie-card__overlay" aria-hidden="true"></div>
+            <button class="bookmark-btn" type="button" aria-label="Добавить в сохраненные" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" />
+              </svg>
+            </button>
+            <div class="movie-card__content">
+              <div class="movie-card__top">
+                <h2 class="movie-card__title">Дюна</h2>
+                <p class="movie-card__meta">фантастика,<br />2021</p>
+              </div>
+              <a class="movie-card__more" href="movie.html">Подробнее</a>
+            </div>
+          </article>
+
+          <article class="movie-card is-extra-row" hidden data-mood="мрачное,напряженное,задумчивое" data-genre="ужасы,фантастика,триллер" data-decade="2026">
+            <img src="images/backrooms.jpg" alt="Кадр из проекта Закулисье реальности" class="movie-card__img" />
+            <div class="movie-card__overlay" aria-hidden="true"></div>
+            <button class="bookmark-btn" type="button" aria-label="Добавить в сохраненные" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" />
+              </svg>
+            </button>
+            <div class="movie-card__content">
+              <div class="movie-card__top">
+                <h2 class="movie-card__title">Закулисье реальности</h2>
+                <p class="movie-card__meta">ужасы,<br />2026</p>
+              </div>
+              <a class="movie-card__more" href="movie.html">Подробнее</a>
+            </div>
+          </article>
+        </div>
+
+        <p class="catalog-empty" hidden>Ничего не найдено</p>
+
+        <div class="catalog-load-more">
+          <button class="load-more-btn" type="button" aria-expanded="false">
+            <span class="load-more-btn__label">Показать ещё</span>
+            <span class="load-more-btn__arrow" aria-hidden="true">↓</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="footer-logo">КиноКульт</p>
+        <p class="footer-note">&lt;Юридическая информация&gt;</p>
+        <p class="footer-note">Все права защищены</p>
+        <p class="footer-note">Политика конфиденциальности</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="journal.html">Журнал</a>
+        <a href="saved.html">Сохраненные</a>
+      </nav>
+
+      <div class="footer-contacts">
+        <a class="footer-phone" href="tel:+70000000000">+ 7 (000) 000-00-00</a>
+        <p class="footer-manager">Менеджер Анастасия</p>
+        <a class="footer-email" href="mailto:kinocult@mail.ru">kinocult@mail.ru</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно фильтров -->
+  <div class="filter-modal" id="filter-modal" role="dialog" aria-modal="true" aria-labelledby="filter-modal-title" hidden>
+    <div class="filter-modal__backdrop" data-close-modal></div>
+
+    <div class="filter-modal__panel">
+      <button class="filter-modal__close" type="button" aria-label="Закрыть фильтры" data-close-modal>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+        </svg>
+      </button>
+
+      <h2 class="filter-modal__title" id="filter-modal-title">Фильтр</h2>
+      <hr class="filter-modal__divider" />
+
+      <!-- Раздел: НАСТРОЕНИЕ -->
+      <div class="filter-group">
+        <button class="filter-group__toggle" type="button" aria-expanded="true">
+          <span>НАСТРОЕНИЕ</span>
+        </button>
+        <div class="filter-group__list">
+          <label class="filter-check">
+            <input type="checkbox" name="mood" value="меланхоличное" />
+            <span class="filter-check__box" aria-hidden="true"></span>
+            <span class="filter-check__text">Меланхоличное</span>
+          </label>
+          <label class="filter-check">
+            <input type="checkbox" name="mood" value="задумчивое" />
+            <span class="filter-check__box" aria-hidden="true"></span>
+            <span class="filter-check__text">Задумчивое</span>
+          </label>
+          <label class="filter-check">
+            <input type="checkbox" name="mood" value="уютное" />
+            <span class="filter-check__box" aria-hidden="true"></span>
+            <span class="filter-check__text">Уютное</span>
+          </label>
+          <label class="filter-check">
+            <input type="checkbox" name="mood" value="мрачное" />
+            <span class="filter-check__box" aria-hidden="true"></span>
+            <span class="filter-check__text">Мрачное</span>
+          </label>
+          <label class="filter-check">
+            <input type="checkbox" name="mood" value="романтичное" />
+            <span class="filter-check__box" aria-hidden="true"></span>
+            <span class="filter-check__text">Романтичное</span>
+          </label>
+          <label class="filter-check">
+            <input type="checkbox" name="mood" value="напряженное" />
+            <span class="filter-check__box" aria-hidden="true"></span>
+            <span class="filter-check__text">Напряженное</span>
+          </label>
+          <label class="filter-check">
+            <input type="checkbox" name="mood" value="ностальгическое" />
+            <span class="filter-check__box" aria-hidden="true"></span>
+            <span class="filter-check__text">Ностальгическое</span>
+          </label>
+          <label class="filter-check">
+            <input type="checkbox" name="mood" value="вдохновляющее" />
+            <span class="filter-check__box" aria-hidden="true"></span>
+            <span class="filter-check__text">Вдохновляющее</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Раздел: ЖАНР -->
+      <div class="filter-group">
+        <button class="filter-group__toggle" type="button" aria-expanded="false">
+          <span>ЖАНР</span>
+        </button>
+        <div class="filter-group__list" hidden>
+          <label class="filter-check">
+            <input type="checkbox" name="genre" value="фэнтези" />
+            <span class="filter-check__box" aria-hidden="true"></span>
+            <span class="filter-check__text">Фэнтези</span>
+          </label>
+          <label class="filter-check">
+            <input type="checkbox" name="genre" value="фантастика" />
+            <span class="filter-check__box" aria-hidden="true"></span>
+            <span class="filter-check__text">Фантастика</span>
+          </label>
+          <label class="filter-check">
+            <input type="checkbox" name="genre" value="триллер" />
+            <span class="filter-check__box" aria-hidden="true"></span>
+            <span class="filter-check__text">Триллер</span>
+          </label>
+          <label class="filter-check">
+            <input type="checkbox" name="genre" value="ужасы" />
+            <span class="filter-check__box" aria-hidden="true"></span>
+            <span class="filter-check__text">Ужасы</span>
+          </label>
+          <label class="filter-check">
+            <input type="checkbox" name="genre" value="драма" />
+            <span class="filter-check__box" aria-hidden="true"></span>
+            <span class="filter-check__text">Драма</span>
+          </label>
+          <label class="filter-check">
+            <input type="checkbox" name="genre" value="комедия" />
+            <span class="filter-check__box" aria-hidden="true"></span>
+            <span class="filter-check__text">Комедия</span>
+          </label>
+          <label class="filter-check">
+            <input type="checkbox" name="genre" value="криминал" />
+            <span class="filter-check__box" aria-hidden="true"></span>
+            <span class="filter-check__text">Криминал</span>
+          </label>
+          <label class="filter-check">
+            <input type="checkbox" name="genre" value="мелодрама" />
+            <span class="filter-check__box" aria-hidden="true"></span>
+            <span class="filter-check__text">Мелодрама</span>
+          </label>
+          <label class="filter-check">
+            <input type="checkbox" name="genre" value="детектив" />
+            <span class="filter-check__box" aria-hidden="true"></span>
+            <span class="filter-check__text">Детектив</span>
+          </label>
+          <label class="filter-check">
+            <input type="checkbox" name="genre" value="приключения" />
+            <span class="filter-check__box" aria-hidden="true"></span>
+            <span class="filter-check__text">Приключения</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Раздел: ГОД -->
+      <div class="filter-group">
+        <button class="filter-group__toggle" type="button" aria-expanded="false">
+          <span>ГОД</span>
+        </button>
+        <div class="filter-group__list filter-group__list--years" hidden>
+          <label class="filter-check">
+            <input type="checkbox" name="decade" value="1940е" />
+            <span class="filter-check__box" aria-hidden="true"></span>
+            <span class="filter-check__text">1940е</span>
+          </label>
+          <label class="filter-check">
+            <input type="checkbox" name="decade" value="1980е" />
+            <span class="filter-check__box" aria-hidden="true"></span>
+            <span class="filter-check__text">1980е</span>
+          </label>
+          <label class="filter-check">
+            <input type="checkbox" name="decade" value="2020е" />
+            <span class="filter-check__box" aria-hidden="true"></span>
+            <span class="filter-check__text">2020е</span>
+          </label>
+          <label class="filter-check">
+            <input type="checkbox" name="decade" value="1950е" />
+            <span class="filter-check__box" aria-hidden="true"></span>
+            <span class="filter-check__text">1950е</span>
+          </label>
+          <label class="filter-check">
+            <input type="checkbox" name="decade" value="1990е" />
+            <span class="filter-check__box" aria-hidden="true"></span>
+            <span class="filter-check__text">1990е</span>
+          </label>
+          <label class="filter-check">
+            <input type="checkbox" name="decade" value="2026" />
+            <span class="filter-check__box" aria-hidden="true"></span>
+            <span class="filter-check__text">2026</span>
+          </label>
+          <label class="filter-check">
+            <input type="checkbox" name="decade" value="1960е" />
+            <span class="filter-check__box" aria-hidden="true"></span>
+            <span class="filter-check__text">1960е</span>
+          </label>
+          <label class="filter-check">
+            <input type="checkbox" name="decade" value="2000е" />
+            <span class="filter-check__box" aria-hidden="true"></span>
+            <span class="filter-check__text">2000е</span>
+          </label>
+          <label class="filter-check">
+            <input type="checkbox" name="decade" value="1970е" />
+            <span class="filter-check__box" aria-hidden="true"></span>
+            <span class="filter-check__text">1970е</span>
+          </label>
+          <label class="filter-check">
+            <input type="checkbox" name="decade" value="2010е" />
+            <span class="filter-check__box" aria-hidden="true"></span>
+            <span class="filter-check__text">2010е</span>
+          </label>
+        </div>
+      </div>
+
+      <button class="filter-modal__reset" type="button" hidden>Сбросить фильтры</button>
+    </div>
+  </div>
+
+  <script src="scripts/catalog.js" defer></script>
+</body>
+</html>
