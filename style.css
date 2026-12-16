@@ -1,8 +1,6 @@
 @font-face {
     font-family: 'BebasNeueCyrillic';
-    src: url('fonts/BebasNeueCyrillic.woff2') format('woff2'),
-         url('fonts/BebasNeueCyrillic.ttf') format('truetype'),
-         url('fonts/BebasNeueCyrillic.otf') format('opentype');
+    src: url('bebasneuecyrillic.ttf') format('truetype');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
