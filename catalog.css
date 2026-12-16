@@ -1,0 +1,688 @@
+@font-face {
+  font-family: "Bebas Neue Cyrillic";
+  src: url("bebasneuecyrillic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #04070d;
+  background-image:
+    radial-gradient(ellipse 52% 40% at 50% 82%, rgba(128, 112, 98, 0.44) 0%, rgba(128, 112, 98, 0) 74%),
+    radial-gradient(ellipse 58% 54% at 50% 34%, rgba(11, 68, 80, 0.72) 0%, rgba(11, 68, 80, 0) 76%),
+    radial-gradient(ellipse 90% 70% at 50% 10%, rgba(9, 32, 54, 0.82) 0%, rgba(4, 7, 13, 0) 72%);
+  background-attachment: fixed;
+  color: #f4f6fb;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.container {
+  width: min(100% - 32px, 1280px);
+  margin-inline: auto;
+}
+
+/* Шапка — чисто черный фон поверх градиента */
+.site-header {
+  padding-block: 24px;
+  background-color: #040609;
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+.logo {
+  color: #f4f6fb;
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+
+.nav a {
+  color: rgba(244, 246, 251, 0.78);
+  text-decoration: none;
+  font-weight: 400;
+  transition: color 0.2s ease;
+}
+
+.nav a:hover,
+.nav a[aria-current="page"] {
+  color: #ffffff;
+}
+
+/* Заголовок КАТАЛОГ */
+.catalog-title {
+  margin: 24px 0 20px;
+  font-family: "Bebas Neue Cyrillic", Impact, sans-serif;
+  font-size: 2.25rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Панель поиска и фильтра на Grid */
+.catalog-toolbar {
+  display: grid;
+  grid-template-columns: minmax(min(100%, 260px), 2.3fr) minmax(min(100%, 160px), 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.search-box__btn {
+  position: absolute;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  color: rgba(244, 246, 251, 0.35);
+  cursor: default;
+  pointer-events: none;
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.12s ease;
+}
+
+.search-box__btn.is-active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.search-box__btn.is-active:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.search-box__btn.is-active:active {
+  transform: scale(0.92);
+}
+
+.search-field {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 44px 11px 22px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  color: #f4f6fb;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.search-field::placeholder {
+  color: rgba(244, 246, 251, 0.45);
+}
+
+
+.filter-btn {
+  min-height: 46px;
+  padding: 11px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  color: rgba(244, 246, 251, 0.55);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.12s ease;
+}
+
+.filter-btn__icon {
+  display: grid;
+  place-items: center;
+  color: rgba(244, 246, 251, 0.72);
+}
+
+.search-field:hover,
+.search-field:focus,
+.filter-btn:hover {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.07);
+  color: #f4f6fb;
+}
+
+.filter-btn:hover .filter-btn__icon {
+  color: #ffffff;
+}
+
+.filter-btn:active {
+  transform: scale(0.99);
+}
+
+/* Главная многоколонная сетка каталога */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 24px 20px;
+}
+
+/* Карточка на всю высоту с затемнением и контентом поверх кадра */
+.movie-card {
+  position: relative;
+  aspect-ratio: 3 / 4.35;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  background-color: #090d16;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.movie-card[hidden] {
+  display: none;
+}
+
+/* Кадр занимает всю карточку и в покое слегка затемнен */
+.movie-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.76);
+  transition: filter 0.35s ease, transform 0.35s ease;
+}
+
+/* Градиентное затемнение в статичном состоянии */
+.movie-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(4, 6, 10, 0.9) 0%,
+    rgba(4, 6, 10, 0.38) 45%,
+    rgba(4, 6, 10, 0.14) 100%
+  );
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+/* При наведении затемнение убирается — картинка видна в чистом виде */
+.movie-card:hover .movie-card__img {
+  filter: brightness(1);
+  transform: scale(1.03);
+}
+
+.movie-card:hover .movie-card__overlay {
+  opacity: 0.15;
+}
+
+/* Флажок (избранное) */
+.bookmark-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  background: rgba(5, 8, 17, 0.55);
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.bookmark-btn svg {
+  fill: transparent;
+  stroke: #ffffff;
+  stroke-width: 1.8;
+  transition: fill 0.2s ease, stroke 0.2s ease;
+}
+
+.bookmark-btn:hover {
+  background: rgba(5, 8, 17, 0.85);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.bookmark-btn:active {
+  transform: scale(0.9);
+}
+
+.bookmark-btn.is-saved {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #ffffff;
+}
+
+.bookmark-btn.is-saved svg {
+  fill: #ffffff;
+  stroke: #ffffff;
+}
+
+/* Контент поверх картинки */
+.movie-card__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+}
+
+.movie-card__top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.movie-card__title {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+
+.movie-card__meta {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 300;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.72);
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* Кнопка "Подробнее" внутри карточки */
+.movie-card__more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 11px 16px;
+  background-color: #050608;
+  color: rgba(255, 255, 255, 0.86);
+  text-decoration: none;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.12s ease;
+}
+
+.movie-card__more:hover {
+  background-color: #11151d;
+  color: #ffffff;
+}
+
+.movie-card__more:active {
+  transform: scale(0.98);
+  background-color: #181d28;
+}
+
+/* Кнопка "Показать ещё" */
+.catalog-load-more {
+  display: flex;
+  justify-content: center;
+  margin-block: 44px 64px;
+}
+
+.catalog-load-more[hidden],
+.catalog-empty[hidden] {
+  display: none !important;
+}
+
+.catalog-empty {
+  margin: 56px 0 64px;
+  text-align: center;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 1.125rem;
+  font-weight: 300;
+  color: rgba(244, 246, 251, 0.72);
+}
+
+.load-more-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-width: 240px;
+  padding: 13px 28px;
+  background-color: #050608;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+  color: #f4f6fb;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
+}
+
+.load-more-btn__arrow {
+  display: inline-block;
+  font-weight: 300;
+  transition: transform 0.2s ease;
+}
+
+.load-more-btn:hover {
+  background-color: #0c0f14;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.load-more-btn:hover .load-more-btn__arrow {
+  transform: translateY(2px);
+}
+
+.load-more-btn:active {
+  transform: scale(0.98);
+  background-color: #12161f;
+}
+
+.load-more-btn.is-open .load-more-btn__arrow {
+  transform: rotate(180deg);
+}
+
+/* Подвал на Grid — чисто черный фон поверх градиента */
+.site-footer {
+  padding-block: 40px;
+  background-color: #040609;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 24px 32px;
+  align-items: start;
+}
+
+.site-footer,
+.site-footer a,
+.site-footer p {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+}
+
+.footer-logo {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.footer-note,
+.footer-manager {
+  margin: 4px 0;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: rgba(244, 246, 251, 0.6);
+}
+
+.footer-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-nav a,
+.footer-contacts a {
+  color: rgba(244, 246, 251, 0.85);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-nav a:hover,
+.footer-contacts a:hover {
+  color: #ffffff;
+}
+
+.footer-contacts {
+  text-align: right;
+}
+
+/* Модальное окно фильтров */
+.filter-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.filter-modal[hidden] {
+  display: none !important;
+}
+
+.filter-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 4, 9, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.filter-modal__panel {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 400px);
+  height: 100%;
+  padding: 32px 32px 40px;
+  overflow-y: auto;
+  background: #0a0e17;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f4f6fb;
+}
+
+.filter-modal__close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  color: rgba(244, 246, 251, 0.75);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.filter-modal__close:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.filter-modal__title {
+  margin: 0 0 18px;
+  text-align: center;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.filter-modal__divider {
+  margin: 0 0 28px;
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.filter-group {
+  margin-bottom: 24px;
+}
+
+.filter-group__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 6px 0;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 1.125rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.filter-group__toggle:hover {
+  opacity: 0.8;
+}
+
+.filter-group__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+  margin-top: 16px;
+}
+
+.filter-group__list[hidden] {
+  display: none !important;
+}
+
+.filter-group__list--years {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 12px;
+}
+
+/* Чекбокс с квадратиком слева */
+.filter-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.filter-check input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.filter-check__box {
+  position: relative;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.04);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-check input:checked + .filter-check__box {
+  background: #ffffff;
+  border-color: #ffffff;
+}
+
+.filter-check input:checked + .filter-check__box::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 5px;
+  height: 9px;
+  border: solid #060a14;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.filter-check__text {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: rgba(244, 246, 251, 0.88);
+  transition: color 0.2s ease;
+}
+
+.filter-check:hover .filter-check__box {
+  border-color: #ffffff;
+}
+
+.filter-check:hover .filter-check__text {
+  color: #ffffff;
+}
+
+.filter-modal__reset {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  color: #f4f6fb;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-modal__reset:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.45);
+}
